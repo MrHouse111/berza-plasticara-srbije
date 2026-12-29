@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Pozadina - Zaobljeni kvadrat sa blagim okvirom -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,0 L85,0 A15,15 0 0,1 100,15 L100,85 A15,15 0 0,1 85,100 L15,100 A15,15 0 0,1 0,85 L0,15 A15,15 0 0,1 15,0 Z" />
+
+    <!-- Reciklažna strelica gore -->
+    <path
+        android:fillColor="#388E3C"
+        android:pathData="M50,12 L66,28 L56,28 C56,40 48,48 36,48 L36,40 C43,40 48,34 48,28 L38,28 Z" />
+
+    <!-- Reciklažna strelica levo -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M18,52 L34,36 L34,46 C46,46 54,54 54,66 L46,66 C46,59 40,54 34,54 L34,64 Z" />
+
+    <!-- Reciklažna strelica desno / rukovanje / grafikon -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M82,52 L66,68 L66,58 C54,58 46,50 46,38 L54,38 C54,45 60,50 66,50 L66,40 Z" />
+
+    <!-- Grafikon rasta usmeren na gore -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M48,58 L54,58 L54,48 L48,48 Z M58,58 L64,58 L64,42 L58,42 Z M68,58 L74,58 L74,34 L68,34 Z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M46,52 L60,38 L68,44 L78,30 L82,34 L70,50 L60,42 L48,56 Z" />
+
+    <!-- Ruke koje se rukuju na dnu -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M38,62 C38,62 44,68 50,68 C56,68 62,62 62,62 C62,62 58,74 50,74 C42,74 38,62 38,62 Z" />
+
+    <!-- Tekst Plastika Srbija -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M20,82 L80,82" />
+</vector>

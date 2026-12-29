@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">Berza plastike Srbija</string>
+    <string name="app_subtitle">Trgovina materijalima, mašinama i opremom u industriji plastike</string>
+
+    <!-- Google Web Client ID -->
+    <string name="default_web_client_id">617849127523-e3v453gno1u0iqbqh9fcuhp5c16ep4bq.apps.googleusercontent.com</string>
+
+    <!-- Navigacija -->
+    <string name="nav_home">Oglasi</string>
+    <string name="nav_create">Dodaj oglas</string>
+    <string name="nav_chat">Poruke</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Autentifikacija -->
+    <string name="login_title">Prijava</string>
+    <string name="register_title">Registracija</string>
+    <string name="email_label">E-mail adresa</string>
+    <string name="password_label">Lozinka</string>
+    <string name="name_label">Ime i prezime / Naziv firme</string>
+    <string name="phone_label">Broj telefona</string>
+    <string name="login_btn">Prijavi se</string>
+    <string name="register_btn">Registruj se</string>
+    <string name="google_sign_in_btn">Nastavi putem Google naloga</string>
+    <string name="no_account_prompt">Nemate nalog? Registrujte se</string>
+    <string name="has_account_prompt">Već imate nalog? Prijavite se</string>
+
+    <!-- Oglasi -->
+    <string name="search_placeholder">Pretraži oglase (npr. PP, regranulat, brizgaljka)...</string>
+    <string name="category_all">Sve kategorije</string>
+    <string name="category_materials">Materijali i Granulati</string>
+    <string name="category_recycling">Reciklaža i Otpad</string>
+    <string name="category_machinery">Mašine i Oprema</string>
+
+    <string name="create_oglas_title">Novi oglas</string>
+    <string name="oglas_title_label">Naslov oglasa</string>
+    <string name="oglas_description_label">Opis oglasa</string>
+    <string name="oglas_category_label">Kategorija</string>
+    <string name="oglas_material_type_label">Tip plastike (npr. PP, PE, PET, PVC)</string>
+    <string name="oglas_price_label">Cena (RSD / €) ili Po dogovoru</string>
+    <string name="oglas_quantity_label">Količina (kg / tona)</string>
+    <string name="oglas_location_label">Mesto / Grad</string>
+    <string name="oglas_show_phone_toggle">Prikaži moj broj telefona na oglasu</string>
+    <string name="oglas_add_images">Dodaj slike</string>
+    <string name="oglas_submit_btn">Objavi oglas</string>
+
+    <string name="contact_seller_btn">Pošalji poruku prodavcu</string>
+    <string name="call_seller_btn">Pozovi prodavca</string>
+    <string name="price_by_agreement">Po dogovoru</string>
+</resources>

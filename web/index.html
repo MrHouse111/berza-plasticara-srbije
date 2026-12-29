@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Berza Plastike Srbija - Portal i berza sirovina, reciklaže i mašina</title>
+  
+  <!-- PWA & Mobile Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0D47A1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Berza Plastike">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%230D47A1'/><text x='50%' y='68%' font-size='60' font-weight='900' fill='white' font-family='sans-serif' text-anchor='middle'>P</text></svg>">
+
+  <style>
+    :root {
+      --primary: #0D47A1;
+      --primary-gradient: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%);
+      --accent-green: #10B981;
+      --accent-green-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      --whatsapp-color: #25D366;
+      --viber-color: #7360F2;
+      --call-color: #2563EB;
+      --bg-light: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.08);
+      --shadow-hover: 0 20px 25px -5px rgba(13, 71, 161, 0.12);
+      --radius-lg: 16px;
+    }
+
+    body.dark-mode {
+      --bg-light: #0F172A;
+      --card-bg: #1E293B;
+      --text-dark: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-dark); transition: background-color 0.2s, color 0.2s; min-height: 100vh; }
+
+    /* Top Navigation Bar */
+    header { background: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+    .logo-container { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .logo-icon { width: 38px; height: 38px; background: var(--primary-gradient); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 20px; box-shadow: 0 4px 10px rgba(13, 71, 161, 0.3); }
+    .logo-container h1 { font-size: 19px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+
+    /* Search bar */
+    .search-bar { flex: 1; max-width: 440px; min-width: 200px; position: relative; }
+    .search-bar input { width: 100%; padding: 10px 18px; border: 1.5px solid var(--border-color); border-radius: 25px; outline: none; font-size: 14px; background: var(--bg-light); color: var(--text-dark); }
+    .search-bar input:focus { border-color: var(--primary); }
+
+    .nav-links { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-dark); text-decoration: none; cursor: pointer; padding: 8px 12px; border-radius: 8px; transition: background 0.15s; }
+    .nav-links a.active { background-color: rgba(13, 71, 161, 0.1); color: var(--primary); font-weight: 700; }
+
+    .btn-add { background: var(--accent-green-gradient); color: white !important; padding: 9px 18px !important; border-radius: 10px !important; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); display: inline-flex; align-items: center; gap: 6px; }
+    .btn-add:hover { opacity: 0.95; }
+
+    /* Sub Header Banner */
+    .banner { background: #1E293B; text-align: center; padding: 9px 16px; font-size: 13px; font-weight: 600; color: #E2E8F0; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .banner-badge { background: #10B981; color: white; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+
+    /* Main Layout */
+    .main-container { max-width: 1280px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+    @media (max-width: 868px) { .main-container { grid-template-columns: 1fr; margin: 16px auto; } }
+
+    /* Sidebar Filter Panel */
+    .sidebar { background: var(--card-bg); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); height: fit-content; }
+    .filter-group { margin-bottom: 20px; }
+    .filter-group h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px; color: var(--text-dark); letter-spacing: 0.5px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; color: var(--text-muted); cursor: pointer; }
+    .filter-option input[type="radio"], .filter-option input[type="checkbox"] { accent-color: var(--primary); }
+
+    .styled-select { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border-color); font-size: 14px; outline: none; background: var(--bg-light); color: var(--text-dark); }
+    .styled-select:focus { border-color: var(--primary); }
+
+    /* Content Area */
+    .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+    .content h2 { font-size: 22px; font-weight: 800; }
+
+    /* Ads Grid & Cards */
+    .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .ad-card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; display: flex; flex-direction: column; position: relative; }
+    .ad-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .vip-banner { background: #FEF08A; color: #854D0E; font-size: 11px; font-weight: 800; padding: 5px 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ad-image { width: 100%; height: 180px; object-fit: cover; background: var(--bg-light); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+    .ad-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .ad-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); line-height: 1.3; }
+    .ad-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+    .ad-price { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; }
+    .ad-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 10px; }
+
+    .tag { font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
+    .tag-materijali { background: #DCFCE7; color: #166534; }
+    .tag-reciklaza { background: #FEF3C7; color: #92400E; }
+    .tag-masine { background: #DBEAFE; color: #1E40AF; }
+
+    .btn-fav-card { border: 1.5px solid var(--border-color); padding: 5px 10px; border-radius: 8px; background: var(--card-bg); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text-dark); }
+    .btn-fav-card:hover { border-color: #EF4444; }
+
+    /* Modals */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+    .modal-card { background: var(--card-bg); color: var(--text-dark); border-radius: var(--radius-lg); width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid var(--border-color); }
+    .modal-close { position: absolute; top: 18px; right: 18px; background: var(--bg-light); border: none; font-size: 22px; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+
+    /* Form Fields */
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-dark); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 14px; outline: none; background: var(--bg-light); color: var(--text-dark); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+    .btn-primary { width: 100%; background: var(--primary-gradient); color: white; border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(13, 71, 161, 0.25); }
+    .btn-google { width: 100%; background-color: var(--card-bg); color: var(--text-dark); border: 1.5px solid var(--border-color); padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; }
+    .btn-danger { background: #EF4444 !important; }
+
+    /* 1-Click B2B Contact Buttons */
+    .contact-buttons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+    .btn-contact { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; padding: 11px 16px; border-radius: 10px; text-decoration: none; cursor: pointer; font-size: 14px; transition: transform 0.15s, opacity 0.15s; border: none; }
+    .btn-contact:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-call { background-color: var(--call-color); color: white; }
+    .btn-whatsapp { background-color: var(--whatsapp-color); color: white; }
+    .btn-viber { background-color: var(--viber-color); color: white; }
+
+    .seller-box { background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-top: 16px; }
+    .switch-container { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); margin-bottom: 14px; }
+
+    /* Install Banner */
+    #pwaInstallBanner { background: var(--card-bg); border: 1.5px solid var(--primary); padding: 10px 18px; border-radius: 12px; margin-bottom: 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header>
+    <div class="logo-container" onclick="showSection('ads')">
+      <div class="logo-icon">P</div>
+      <h1>BERZA PLASTIKE SRBIJA</h1>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Pretraži sirovine, regranulat, mašine...">
+    </div>
+    <div class="nav-links">
+      <a onclick="showSection('ads')" class="active" id="navAds">Oglasi</a>
+      <a onclick="showSection('forum')" id="navForum">Potražnja & Forum</a>
+      <a onclick="handleProfileClick()" id="navAccountText">Moj Nalog</a>
+      <a onclick="handleCreateAdClick()" class="btn-add"><span>+</span> OBJAVI OGLAS</a>
+    </div>
+  </header>
+
+  <div class="banner">
+    <span class="banner-badge">PILOT VERZIJA</span>
+    <span>Zvanični industrijski portal za trgovinu plastikom, repromaterijalom i opremom u Srbiji</span>
+  </div>
+
+  <!-- Sekcija Oglasi -->
+  <div class="main-container" id="adsSection">
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h3>Kategorija</h3>
+        <label class="filter-option"><input type="radio" name="cat" value="Sve kategorije" checked onchange="filterAds()"> Sve kategorije</label>
+        <label class="filter-option"><input type="radio" name="cat" value="Materijali i Granulati" onchange="filterAds()"> Materijali i Granulati</label>
+        <label class="filter-option"><input type="radio" name="cat" value="Reciklaža i Otpad" onchange="filterAds()"> Reciklaža i Otpad</label>
+        <label class="filter-option"><input type="radio" name="cat" value="Mašine i Oprema" onchange="filterAds()"> Mašine i Oprema</label>
+      </div>
+
+      <div class="filter-group">
+        <h3>Upravni Okrug</h3>
+        <select id="districtFilter" class="styled-select" onchange="filterAds()">
+          <option value="Svi okruzi">Svi okruzi u Srbiji</option>
+          <option value="Beogradski okrug">Beogradski okrug</option>
+          <option value="Južnobački okrug">Južnobački okrug</option>
+          <option value="Nišavski okrug">Nišavski okrug</option>
+          <option value="Šumadijski okrug">Šumadijski okrug</option>
+          <option value="Mačvanski okrug">Mačvanski okrug</option>
+          <option value="Sremski okrug">Sremski okrug</option>
+          <option value="Moravički okrug">Moravički okrug</option>
+          <option value="Zlatiborski okrug">Zlatiborski okrug</option>
+          <option value="Severnobački okrug">Severnobački okrug</option>
+          <option value="Srednjobanatski okrug">Srednjobanatski okrug</option>
+        </select>
+      </div>
+
+      <div class="filter-group" style="margin-bottom:0;">
+        <label class="filter-option" style="font-weight:700; color:var(--primary);"><input type="checkbox" id="onlyFavoritesCheck" onchange="filterAds()"> 💖 Samo sačuvani oglasi</label>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="pwaInstallBanner">
+        <div>
+          <strong style="font-size:14px; color:var(--primary);">📱 Instaliraj Berzu na telefon</strong>
+          <p style="font-size:12px; color:var(--text-muted);">Brz pristup oglasima jednim dodirom sa početnog ekrana.</p>
+        </div>
+        <button id="pwaInstallBtn" class="btn-add" style="padding:6px 14px!important; font-size:12px;">Instaliraj</button>
+      </div>
+
+      <div class="content-header">
+        <h2 id="adsHeaderTitle">Aktuelna ponuda na berzi</h2>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <select class="styled-select" id="sortSelect" style="width: auto;" onchange="filterAds()">
+            <option value="newest">Najnovije prvo</option>
+            <option value="oldest">Najstarije prvo</option>
+          </select>
+        </div>
+      </div>
+      <div class="ads-grid" id="adsGrid">
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Učitavanje oglasa sa berze...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sekcija Potražnja & Forum -->
+  <div class="main-container" id="forumSection" style="display:none;">
+    <main class="content" style="grid-column: 1/-1;">
+      <div class="content-header">
+        <div>
+          <h2>Oglasna Tabla Potražnje & Diskusije</h2>
+          <p style="color:var(--text-muted); font-size:14px; margin-top:4px;">Objavite šta vam hitno treba od sirovina ili postavite tehničko pitanje zajednici.</p>
+        </div>
+        <button class="btn-add" onclick="openNewForumPostModal()">+ Postavi zahtev / temu</button>
+      </div>
+      <div id="forumPostsList" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </main>
+  </div>
+
+  <!-- Modal Detalji Oglasa sa 1-Klik Kontaktom -->
+  <div class="modal-overlay" id="adDetailModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('adDetailModal')">&times;</button>
+      
+      <div id="detailImageContainer" style="width:100%; border-radius:12px; overflow:hidden; background:var(--bg-light); margin-bottom:16px;">
+        <img id="detailImage" src="" alt="Slika oglasa" style="width:100%; max-height:300px; object-fit:cover; display:none;">
+        <div id="detailImageFallback" style="height:180px; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-weight:700;">
+          📦 Industrijski Repromaterijal / Oprema
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px;">
+        <div>
+          <span class="tag tag-materijali" id="detailCategory">OGLAS</span>
+          <span class="tag" style="background:#E2E8F0; color:#334155; margin-left:6px;" id="detailDistrict">Okrug</span>
+        </div>
+        <button class="btn-fav-card" id="detailFavBtn" onclick="toggleWebFavFromDetail()">🤍 Sačuvaj</button>
+      </div>
+
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:8px;" id="detailTitle">Naslov oglasa</h2>
+      <div style="font-size:26px; font-weight:900; color:var(--primary); margin-bottom:14px;" id="detailPrice">Po dogovoru</div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:16px; font-size:14px;">
+        <div style="background:var(--bg-light); padding:10px; border-radius:8px; border:1px solid var(--border-color);">
+          <strong style="display:block; color:var(--text-muted); font-size:12px;">Količina / Obim:</strong>
+          <span id="detailQuantity" style="font-weight:700;">Po dogovoru</span>
+        </div>
+        <div style="background:var(--bg-light); padding:10px; border-radius:8px; border:1px solid var(--border-color);">
+          <strong style="display:block; color:var(--text-muted); font-size:12px;">Mesto / Grad:</strong>
+          <span id="detailLocation" style="font-weight:700;">Srbija</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <h4 style="font-size:13px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">Opis ponude:</h4>
+        <p id="detailDescription" style="line-height:1.6; font-size:14px; white-space:pre-line; color:var(--text-dark);"></p>
+      </div>
+
+      <!-- Seller & Instant 1-Click Contact Box -->
+      <div class="seller-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <strong style="font-size:15px; display:block;" id="detailSellerName">Prodavac</strong>
+            <span style="font-size:13px; color:var(--text-muted);" id="detailSellerPhone">064 ...</span>
+          </div>
+          <span style="font-size:12px; background:#DCFCE7; color:#166534; padding:3px 8px; border-radius:6px; font-weight:700;">✓ Verifikovan Član</span>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">DIREKTAN B2B KONTAKT SA PRODAVCEM:</div>
+        <div class="contact-buttons-grid">
+          <a id="detailCallBtn" class="btn-contact btn-call" href="#">📞 Pozovi</a>
+          <a id="detailWhatsAppBtn" target="_blank" class="btn-contact btn-whatsapp" href="#">💬 WhatsApp</a>
+          <a id="detailViberBtn" class="btn-contact btn-viber" href="#">🟣 Viber</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Objava Novog Oglasa sa Klijentskom Kompresijom Slika -->
+  <div class="modal-overlay" id="createAdModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('createAdModal')">&times;</button>
+      <h2 style="margin-bottom:16px; font-weight:800;" id="adFormModalTitle">Objavi oglas na berzi</h2>
+      
+      <div class="form-group">
+        <label>Naslov oglasa *</label>
+        <input type="text" id="adTitle" placeholder="npr. HDPE Regranulat crni ili Brizgaljka 150t">
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div class="form-group">
+          <label>Kategorija *</label>
+          <select id="adCategory" class="styled-select">
+            <option value="Materijali i Granulati">Materijali i Granulati</option>
+            <option value="Reciklaža i Otpad">Reciklaža i Otpad</option>
+            <option value="Mašine i Oprema">Mašine i Oprema</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Okrug u Srbiji *</label>
+          <select id="adDistrict" class="styled-select">
+            <option value="Beogradski okrug">Beogradski okrug</option>
+            <option value="Južnobački okrug">Južnobački okrug</option>
+            <option value="Nišavski okrug">Nišavski okrug</option>
+            <option value="Šumadijski okrug">Šumadijski okrug</option>
+            <option value="Mačvanski okrug">Mačvanski okrug</option>
+            <option value="Sremski okrug">Sremski okrug</option>
+            <option value="Moravički okrug">Moravički okrug</option>
+            <option value="Zlatiborski okrug">Zlatiborski okrug</option>
+            <option value="Severnobački okrug">Severnobački okrug</option>
+            <option value="Srednjobanatski okrug">Srednjobanatski okrug</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div class="form-group">
+          <label>Grad / Mesto</label>
+          <input type="text" id="adLocation" placeholder="npr. Inđija, Čačak, Niš">
+        </div>
+        <div class="form-group">
+          <label>Cena (EUR / RSD ili Po dogovoru)</label>
+          <input type="text" id="adPrice" placeholder="npr. 1.20 €/kg ili 15.000 €">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div class="form-group">
+          <label>Količina / Obim</label>
+          <input type="text" id="adQuantity" placeholder="npr. 10 tona ili 1 komad">
+        </div>
+        <div class="form-group">
+          <label>Vaš kontakt telefon (za kupce) *</label>
+          <input type="tel" id="adPhone" placeholder="npr. 064 123 4567">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Fotografija (automatski se kompresuje za brz upload)</label>
+        <input type="file" id="adImageInput" accept="image/*" onchange="previewAdImage(event)">
+        <div id="adImagePreviewBox" style="margin-top:8px; display:none;">
+          <img id="adImagePreview" src="" style="width:100%; max-height:160px; object-fit:cover; border-radius:8px; border:1px solid var(--border-color);">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Detaljan opis robe / opreme</label>
+        <textarea id="adDescription" rows="3" placeholder="Navedite tehničke specifikacije, MFI, način pakovanja, mogućnost prevoza..."></textarea>
+      </div>
+
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="adPromoted" style="width:auto; cursor:pointer;"> 
+        <label for="adPromoted" style="margin:0; font-weight:700; color:#854D0E; cursor:pointer;">★ Istakni oglas kao VIP preporuku</label>
+      </div>
+
+      <button class="btn-primary" onclick="submitNewAd()" id="btnSaveAd">Objavi oglas na berzi</button>
+    </div>
+  </div>
+
+  <!-- Modal Nova Tema / Zahtev na Forumu -->
+  <div class="modal-overlay" id="newForumPostModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('newForumPostModal')">&times;</button>
+      <h2 style="margin-bottom:16px; font-weight:800;">Novi zahtev ili tema za zajednicu</h2>
+      
+      <div class="form-group">
+        <label>Tip objave</label>
+        <select id="forumCategory" class="styled-select">
+          <option value="POTRAŽNJA SIROVINA">POTRAŽNJA (Hitno tražim sirovinu / regranulat)</option>
+          <option value="PONUDA USLUGA">USLUGE (Mlevenje, regranulacija, brizganje)</option>
+          <option value="TEHNOLOGIJA I ALATI">TEHNOLOGIJA (Saveti, mašine, kalupi, parametri)</option>
+          <option value="OPŠTE">OPŠTE DISKUSIJE</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Naslov zahteva / teme</label>
+        <input type="text" id="forumTitle" placeholder="npr. Hitno tražim 5t PP kopolimera crnog MFI 10">
+      </div>
+
+      <div class="form-group">
+        <label>Opis i vaš kontakt</label>
+        <textarea id="forumContent" rows="4" placeholder="Opišite šta tačno tražite, uslove plaćanja i ostavite kontakt telefon..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="submitForumPost()">Objavi na oglasnoj tabli</button>
+    </div>
+  </div>
+
+  <!-- Modal Prijava / Registracija -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card" style="max-width: 400px;">
+      <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      <h2 style="margin-bottom:8px; text-align:center; font-weight:800;" id="authModalTitle">Prijava na Berzu</h2>
+      <p style="text-align:center; color:var(--text-muted); font-size:13px; margin-bottom:18px;" id="authModalSubtitle">Besplatna prijava za postavljanje oglasa i čuvanje omiljenih ponuda</p>
+
+      <button class="btn-google" onclick="loginWithGoogleWeb()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745,12.27 C23.745,11.46 23.67,10.68 23.535,9.93 L12,9.93 L12,14.595 L18.585,14.595 C18.3,16.14 17.415,17.445 16.11,18.315 L16.11,21.42 L19.995,21.42 C22.275,19.32 23.745,16.245 23.745,12.27 Z"/><path fill="#34A853" d="M12,24 C15.24,24 17.955,22.92 19.995,21.42 L16.11,18.315 C15.03,19.035 13.635,19.47 12,19.47 C8.865,19.47 6.21,17.34 5.265,14.475 L1.245,14.475 L1.245,17.595 C3.285,21.645 7.395,24 12,24 Z"/><path fill="#FBBC05" d="M5.265,14.475 C5.025,13.755 4.89,12.99 4.89,12 C4.89,11.01 5.025,10.245 5.265,9.525 L5.265,6.405 L1.245,6.405 C0.45,7.99 0,9.93 0,12 C0,14.07 0.45,16.01 1.245,17.595 L5.265,14.475 Z"/><path fill="#EA4335" d="M12,4.53 C13.77,4.53 15.345,5.145 16.59,6.33 L20.07,2.85 C17.955,0.87 15.24,0 12,0 C7.395,0 3.285,2.355 1.245,6.405 L5.265,9.525 C6.21,6.66 8.865,4.53 12,4.53 Z"/></svg>
+        Prijavi se putem Google naloga
+      </button>
+
+      <div style="text-align:center; color:var(--text-muted); font-size:12px; margin-bottom:14px;">ili e-mail adresom</div>
+
+      <div class="form-group">
+        <label>E-mail adresa</label>
+        <input type="email" id="authEmail" placeholder="vasa@firma.rs">
+      </div>
+      <div class="form-group">
+        <label>Lozinka</label>
+        <input type="password" id="authPassword" placeholder="••••••••">
+      </div>
+
+      <button class="btn-primary" onclick="handleEmailAuth()" id="btnSubmitAuth">Prijavi se</button>
+
+      <div style="text-align:center; margin-top:14px;">
+        <a onclick="toggleAuthMode()" style="color:var(--primary); cursor:pointer; font-size:13px; font-weight:600;" id="toggleAuthText">Nemate nalog? Registrujte se besplatno</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Moj Profil -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+      <h2 style="margin-bottom:16px; font-weight:800;">Moj Nalog & Podešavanja</h2>
+
+      <div class="switch-container">
+        <span style="font-weight:700;">🌙 Noćna tema (Dark Mode)</span>
+        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkModeWeb()" style="width:18px; height:18px; cursor:pointer;">
+      </div>
+
+      <div class="form-group">
+        <label>Ime / Naziv firme</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="profileDisplayName" placeholder="Vaše ime ili firma">
+          <button class="btn-primary" style="width:auto; padding:10px 14px;" onclick="updateWebName()">Sačuvaj</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Prijavljeni E-mail</label>
+        <input type="text" id="profileEmail" readonly style="opacity:0.8;">
+      </div>
+
+      <hr style="margin:16px 0; border:none; border-top:1px solid var(--border-color);">
+      <button class="btn-primary btn-danger" onclick="webSignOut()">Odjavi se</button>
+    </div>
+  </div>
+
+  <!-- Firebase Web SDK 10 Script (CDN - Nula instalacija i nula megabajta) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, addDoc, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      projectId: "com-berzaplasticara-srbi-1c8fb",
+      appId: "1:617849127523:web:04459688ac73f0ef12ae56",
+      storageBucket: "com-berzaplasticara-srbi-1c8fb.firebasestorage.app",
+      apiKey: "YOUR_FIREBASE_WEB_API_KEY",
+      authDomain: "com-berzaplasticara-srbi-1c8fb.firebaseapp.com"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let rawAds = [];
+    let currentSelectedAd = null;
+    let favoriteIds = JSON.parse(localStorage.getItem("bp_favs") || "[]");
+
+    // Formatiranje broja telefona za međunarodne B2B prečice (WhatsApp / Viber / Tel)
+    function sanitizePhone(raw) {
+      if (!raw) return "381641234567";
+      let cleaned = raw.trim().replace(/[\s\-\/\(\)]/g, '');
+      if (cleaned.startsWith("+")) cleaned = cleaned.substring(1);
+      if (cleaned.startsWith("0")) cleaned = "381" + cleaned.substring(1);
+      return cleaned;
+    }
+
+    // Klijentska kompresija slika (<100KB) preko HTML5 Canvas-a
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxDimension = 1000;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height && width > maxDimension) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else if (height > maxDimension) {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            // Vraća optimizovan data URL (brzo, nula storage overhead-a)
+            const compressed = canvas.toDataURL("image/jpeg", 0.72);
+            resolve(compressed);
+          };
+          img.onerror = () => resolve(null);
+        };
+        reader.onerror = () => resolve(null);
+      });
+    }
+
+    window.previewAdImage = (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const preview = document.getElementById("adImagePreview");
+        const box = document.getElementById("adImagePreviewBox");
+        preview.src = URL.createObjectURL(file);
+        box.style.display = "block";
+      }
+    };
+
+    // PWA Instalacija
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const banner = document.getElementById("pwaInstallBanner");
+      if (banner) banner.style.display = "flex";
+    });
+
+    document.getElementById("pwaInstallBtn")?.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          document.getElementById("pwaInstallBanner").style.display = "none";
+        }
+        deferredPrompt = null;
+      }
+    });
+
+    // Dark Mode
+    if (localStorage.getItem("web_dark_mode") === "true") {
+      document.body.classList.add("dark-mode");
+      const toggle = document.getElementById("darkModeToggle");
+      if (toggle) toggle.checked = true;
+    }
+
+    window.toggleDarkModeWeb = () => {
+      const isDark = document.getElementById("darkModeToggle").checked;
+      document.body.classList.toggle("dark-mode", isDark);
+      localStorage.setItem("web_dark_mode", isDark);
+    };
+
+    // Auth state observer
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const navAcc = document.getElementById("navAccountText");
+      if (user) {
+        navAcc.innerText = user.displayName || user.email?.split('@')[0] || "Moj Nalog";
+        const nameInput = document.getElementById("profileDisplayName");
+        const emailInput = document.getElementById("profileEmail");
+        if (nameInput) nameInput.value = user.displayName || "";
+        if (emailInput) emailInput.value = user.email || "";
+      } else {
+        navAcc.innerText = "Prijava / Registracija";
+      }
+      window.filterAds();
+    });
+
+    // Učitavanje Oglasa sa Firestore-a u Real-Time-u
+    onSnapshot(collection(db, "oglasi"), (snapshot) => {
+      rawAds = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      window.filterAds();
+    }, (err) => {
+      console.warn("Firestore čitanje:", err);
+      window.filterAds();
+    });
+
+    // Učitavanje Foruma / Oglasne table potražnje
+    onSnapshot(collection(db, "forum_posts"), (snapshot) => {
+      const posts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+      const list = document.getElementById("forumPostsList");
+      if (!list) return;
+
+      if (posts.length === 0) {
+        list.innerHTML = `
+          <div style="background:var(--card-bg); border:1px dashed var(--border-color); border-radius:12px; padding:32px; text-align:center;">
+            <p style="color:var(--text-muted); margin-bottom:12px;">Još uvek nema unetih zahteva za sirovinama.</p>
+            <button class="btn-add" style="display:inline-block;" onclick="openNewForumPostModal()">+ Postavi prvi zahtev</button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = posts.map(p => `
+        <div style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:12px; padding:18px; box-shadow:var(--shadow-sm);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+            <span style="color:var(--primary); font-weight:800; font-size:11px; text-transform:uppercase; background:rgba(13, 71, 161, 0.08); padding:3px 8px; border-radius:6px;">${p.category || 'POTRAŽNJA'}</span>
+            <span style="color:var(--text-muted); font-size:12px;">👤 ${p.userName || 'Privrednik'} • ${new Date(p.timestamp || Date.now()).toLocaleDateString('sr-RS')}</span>
+          </div>
+          <h3 style="font-size:16px; font-weight:800; margin-bottom:6px; color:var(--text-dark);">${p.title}</h3>
+          <p style="color:var(--text-dark); line-height:1.5; font-size:14px; white-space:pre-line;">${p.content}</p>
+        </div>
+      `).join('');
+    });
+
+    // Prikaz i filtriranje oglasa
+    window.filterAds = () => {
+      const adsGrid = document.getElementById("adsGrid");
+      if (!adsGrid) return;
+
+      const searchInput = document.getElementById("searchInput");
+      const search = searchInput ? searchInput.value.toLowerCase().trim() : "";
+
+      const catRadio = document.querySelector('input[name="cat"]:checked');
+      const selectedCat = catRadio ? catRadio.value : "Sve kategorije";
+
+      const distFilter = document.getElementById("districtFilter");
+      const selectedDistrict = distFilter ? distFilter.value : "Svi okruzi";
+
+      const sortSel = document.getElementById("sortSelect");
+      const sort = sortSel ? sortSel.value : "newest";
+
+      const favCheck = document.getElementById("onlyFavoritesCheck");
+      const onlyFavs = favCheck ? favCheck.checked : false;
+
+      let filtered = rawAds.filter(ad => {
+        const matchesSearch = !search || 
+          (ad.title && ad.title.toLowerCase().includes(search)) || 
+          (ad.description && ad.description.toLowerCase().includes(search)) ||
+          (ad.location && ad.location.toLowerCase().includes(search));
+        const matchesCat = selectedCat === "Sve kategorije" || ad.category === selectedCat;
+        const matchesDist = selectedDistrict === "Svi okruzi" || ad.district === selectedDistrict;
+        const matchesFav = !onlyFavs || favoriteIds.includes(ad.id);
+        return matchesSearch && matchesCat && matchesDist && matchesFav;
+      });
+
+      filtered.sort((a, b) => {
+        if (a.isPromoted && !b.isPromoted) return -1;
+        if (!a.isPromoted && b.isPromoted) return 1;
+        return sort === "oldest" ? (a.timestamp || 0) - (b.timestamp || 0) : (b.timestamp || 0) - (a.timestamp || 0);
+      });
+
+      if (filtered.length === 0) {
+        if (rawAds.length === 0) {
+          adsGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; color: var(--text-dark); padding: 40px; background:var(--card-bg); border-radius:16px; border:1px dashed var(--border-color);">
+              <h3 style="font-weight:800; margin-bottom:8px;">Baza je spremna za prve oglase!</h3>
+              <p style="color:var(--text-muted); margin-bottom:18px;">Možete objaviti svoj oglas, ili jednim klikom učitati reprezentativne industrijske primere (regranulat, brizgaljka, PET otpad):</p>
+              <button class="btn-add" style="display:inline-flex; font-size:14px;" onclick="seedDemoData()">⚡ Učitaj Početne Industrijske Oglase</button>
+            </div>
+          `;
+        } else {
+          adsGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px; background:var(--card-bg); border-radius:16px; border:1px dashed var(--border-color);">
+              <h3 style="font-weight:800; margin-bottom:8px; color:var(--text-dark);">Nema oglasa za izabrani filter</h3>
+              <p>Pokušajte sa drugom kategorijom ili okrugom.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      adsGrid.innerHTML = filtered.map(ad => {
+        const hasImg = ad.imageUrls && ad.imageUrls.length > 0;
+        const imgHtml = hasImg 
+          ? `<img src="${ad.imageUrls[0]}" class="ad-image" loading="lazy" alt="${ad.title}">`
+          : `<div class="ad-image">📦 ${ad.category || 'Sirovina / Oprema'}</div>`;
+
+        const tagClass = (ad.category || "").includes("Reciklaža") ? "tag-reciklaza" : (ad.category || "").includes("Mašine") ? "tag-masine" : "tag-materijali";
+        const vipHtml = ad.isPromoted ? `<div class="vip-banner">★ PREPORUČENA PONUDA</div>` : '';
+        const isFav = favoriteIds.includes(ad.id);
+
+        return `
+          <div class="ad-card" onclick="openAdDetail('${ad.id}')">
+            ${vipHtml}
+            ${imgHtml}
+            <div class="ad-body">
+              <div>
+                <div class="ad-title">${ad.title || 'Bez naslova'}</div>
+                <div class="ad-meta">📍 ${ad.location || 'Srbija'} • ${ad.quantity || 'Po dogovoru'}</div>
+                <div class="ad-price">${ad.price || 'Po dogovoru'}</div>
+              </div>
+              <div class="ad-footer">
+                <span class="tag ${tagClass}">${(ad.category || 'OGLAS').toUpperCase()}</span>
+                <button class="btn-fav-card" onclick="event.stopPropagation(); toggleWebFav('${ad.id}')">${isFav ? '💖 Sačuvano' : '🤍 Sačuvaj'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    document.getElementById("searchInput")?.addEventListener("input", window.filterAds);
+
+    // Otvaranje detalja oglasa
+    window.openAdDetail = (id) => {
+      const ad = rawAds.find(a => a.id === id);
+      if (!ad) return;
+      currentSelectedAd = ad;
+
+      document.getElementById("detailTitle").innerText = ad.title || "Bez naslova";
+      document.getElementById("detailCategory").innerText = (ad.category || "OGLAS").toUpperCase();
+      document.getElementById("detailDistrict").innerText = ad.district || "Srbija";
+      document.getElementById("detailPrice").innerText = ad.price || "Po dogovoru";
+      document.getElementById("detailQuantity").innerText = ad.quantity || "Po dogovoru";
+      document.getElementById("detailLocation").innerText = ad.location || "Srbija";
+      document.getElementById("detailDescription").innerText = ad.description || "Nema dodatnog opisa.";
+      document.getElementById("detailSellerName").innerText = ad.userName || "Privrednik / Proizvođač";
+
+      const phone = ad.userPhone || "064 123 4567";
+      document.getElementById("detailSellerPhone").innerText = "📞 " + phone;
+
+      // Slike
+      const imgElem = document.getElementById("detailImage");
+      const fallbackElem = document.getElementById("detailImageFallback");
+      if (ad.imageUrls && ad.imageUrls.length > 0) {
+        imgElem.src = ad.imageUrls[0];
+        imgElem.style.display = "block";
+        fallbackElem.style.display = "none";
+      } else {
+        imgElem.style.display = "none";
+        fallbackElem.style.display = "flex";
+      }
+
+      // Konfigurisanje 1-klik dugmadi (Poziv, WhatsApp, Viber)
+      const cleanPhone = sanitizePhone(phone);
+      document.getElementById("detailCallBtn").href = `tel:+${cleanPhone}`;
+
+      const waText = encodeURIComponent(`Pozdrav, video sam vaš oglas na Berzi Plastike za: ${ad.title} (${ad.price || 'Cena po dogovoru'}). Da li je roba još dostupna?`);
+      document.getElementById("detailWhatsAppBtn").href = `https://wa.me/${cleanPhone}?text=${waText}`;
+
+      document.getElementById("detailViberBtn").href = `viber://chat?number=%2B${cleanPhone}`;
+
+      // Fav button
+      const isFav = favoriteIds.includes(ad.id);
+      document.getElementById("detailFavBtn").innerText = isFav ? "💖 Sačuvano" : "🤍 Sačuvaj";
+
+      document.getElementById("adDetailModal").style.display = "flex";
+    };
+
+    // Toggle Favorites
+    window.toggleWebFav = (id) => {
+      const index = favoriteIds.indexOf(id);
+      if (index > -1) {
+        favoriteIds.splice(index, 1);
+      } else {
+        favoriteIds.push(id);
+      }
+      localStorage.setItem("bp_favs", JSON.stringify(favoriteIds));
+      if (currentUser) {
+        setDoc(doc(db, `users/${currentUser.uid}/favorites/${id}`), { timestamp: Date.now() }).catch(() => {});
+      }
+      window.filterAds();
+    };
+
+    window.toggleWebFavFromDetail = () => {
+      if (currentSelectedAd) {
+        window.toggleWebFav(currentSelectedAd.id);
+        const isFav = favoriteIds.includes(currentSelectedAd.id);
+        document.getElementById("detailFavBtn").innerText = isFav ? "💖 Sačuvano" : "🤍 Sačuvaj";
+      }
+    };
+
+    // Objava novog oglasa sa klijentskom kompresijom
+    window.submitNewAd = async () => {
+      const title = document.getElementById("adTitle").value.trim();
+      const category = document.getElementById("adCategory").value;
+      const district = document.getElementById("adDistrict").value;
+      const location = document.getElementById("adLocation").value.trim();
+      const price = document.getElementById("adPrice").value.trim();
+      const quantity = document.getElementById("adQuantity").value.trim();
+      const phone = document.getElementById("adPhone").value.trim();
+      const description = document.getElementById("adDescription").value.trim();
+      const isPromoted = document.getElementById("adPromoted").checked;
+
+      if (!title) { alert("Unesite naslov oglasa."); return; }
+      if (!phone) { alert("Unesite vaš kontakt telefon za kupce."); return; }
+
+      const saveBtn = document.getElementById("btnSaveAd");
+      saveBtn.disabled = true;
+      saveBtn.innerText = "Optimizujem sliku i objavljujem...";
+
+      let imageUrls = [];
+      const fileInput = document.getElementById("adImageInput");
+      if (fileInput && fileInput.files[0]) {
+        try {
+          const compressed = await compressImageFile(fileInput.files[0]);
+          if (compressed) imageUrls.push(compressed);
+        } catch (e) {
+          console.warn("Slika kompresija:", e);
+        }
+      }
+
+      const oglasData = {
+        userId: currentUser ? currentUser.uid : "gost_" + Date.now(),
+        userName: currentUser ? (currentUser.displayName || currentUser.email?.split('@')[0]) : "Član berze",
+        userPhone: phone,
+        isPromoted: isPromoted,
+        title: title,
+        description: description,
+        category: category,
+        district: district,
+        location: location || "Srbija",
+        price: price || "Po dogovoru",
+        quantity: quantity || "Po dogovoru",
+        imageUrls: imageUrls,
+        timestamp: Date.now()
+      };
+
+      try {
+        await addDoc(collection(db, "oglasi"), oglasData);
+        closeModal("createAdModal");
+        // Reset polja
+        document.getElementById("adTitle").value = "";
+        document.getElementById("adPrice").value = "";
+        document.getElementById("adQuantity").value = "";
+        document.getElementById("adLocation").value = "";
+        document.getElementById("adDescription").value = "";
+        document.getElementById("adPhone").value = "";
+        if (fileInput) fileInput.value = "";
+        document.getElementById("adImagePreviewBox").style.display = "none";
+        alert("Vaš oglas je uspešno objavljen na berzi!");
+      } catch (err) {
+        alert("Greška pri čuvanju oglasa: " + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerText = "Objavi oglas na berzi";
+      }
+    };
+
+    // Forum postovi
+    window.openNewForumPostModal = () => {
+      document.getElementById("newForumPostModal").style.display = "flex";
+    };
+
+    window.submitForumPost = async () => {
+      const category = document.getElementById("forumCategory").value;
+      const title = document.getElementById("forumTitle").value.trim();
+      const content = document.getElementById("forumContent").value.trim();
+
+      if (!title || !content) {
+        alert("Unesite naslov i opis vašeg zahteva.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "forum_posts"), {
+          userId: currentUser ? currentUser.uid : "anonimno",
+          userName: currentUser ? (currentUser.displayName || currentUser.email?.split('@')[0]) : "Privrednik",
+          category: category,
+          title: title,
+          content: content,
+          timestamp: Date.now()
+        });
+        closeModal("newForumPostModal");
+        document.getElementById("forumTitle").value = "";
+        document.getElementById("forumContent").value = "";
+        alert("Zahtev je uspešno postavljen na oglasnu tablu!");
+      } catch (err) {
+        alert("Greška: " + err.message);
+      }
+    };
+
+    // Automatsko punjenje početnih industrijskih oglasa (Seed)
+    window.seedDemoData = async () => {
+      const demoAds = [
+        {
+          title: "HDPE Regranulat crni - ekstruzija cevi i ploča",
+          category: "Materijali i Granulati",
+          district: "Sremski okrug",
+          location: "Inđija",
+          price: "0.95 € / kg",
+          quantity: "15 tona",
+          userPhone: "064 223 4567",
+          userName: "EkstroPlast Inđija",
+          isPromoted: true,
+          description: "Dvostruko filtriran crni HDPE regranulat (mrežica 120 mikrona). MFI 0.35 - 0.45 g/10min. Idealan za izradu rebrastih i glatkih cevi za kanalizaciju i optiku, građevinskih ploča i profila. Mogućnost kontinuirane mesečne isporuke i laboratorijski atest.",
+          imageUrls: [],
+          timestamp: Date.now() - 3600000 * 2
+        },
+        {
+          title: "PP Homopolimer Tipilen H 543 V u originalnim vrećama",
+          category: "Materijali i Granulati",
+          district: "Južnobački okrug",
+          location: "Novi Sad",
+          price: "1.38 € / kg",
+          quantity: "8 tona",
+          userPhone: "063 554 4332",
+          userName: "Polimer Distribucija",
+          isPromoted: true,
+          description: "Originalno fabričko pakovanje MOL, vreće 25kg na paletama. MFI 4.0 g/10min. Za brizganje tankozidne ambalaže, kanti, kućne galanterije i tehničkih elemenata. Sertifikat o usklađenosti i tehnički list dostupni odmah.",
+          imageUrls: [],
+          timestamp: Date.now() - 3600000 * 5
+        },
+        {
+          title: "Brizgaljka Krauss Maffei KM 150-700 C2 sa robotom",
+          category: "Mašine i Oprema",
+          district: "Moravički okrug",
+          location: "Čačak",
+          price: "19.500 €",
+          quantity: "1 komad",
+          userPhone: "062 889 9112",
+          userName: "TehnoMold Čačak",
+          isPromoted: false,
+          description: "Sila zatvaranja 150t (1500 kN), prečnik puža 50mm, hidraulično izbijanje. Mašina je u odličnom radnom stanju i može se testirati u radu u proizvodnom pogonu. U kompletu sa 3-osnim linear robotom za automatsko skidanje gotovih komada.",
+          imageUrls: [],
+          timestamp: Date.now() - 3600000 * 8
+        },
+        {
+          title: "Balirane transparentne PET boce za reciklažu",
+          category: "Reciklaža i Otpad",
+          district: "Nišavski okrug",
+          location: "Niš",
+          price: "0.44 € / kg",
+          quantity: "24 tone",
+          userPhone: "065 332 1100",
+          userName: "EkoReciklaža Jug",
+          isPromoted: false,
+          description: "Čisto presovane i balirane PET boce (preko 90% bezbojne i svetloplave). Skladišteno u natkrivenom suvom magacinu. Utovar viljuškarom obezbeđen, spremno za šleperski transport.",
+          imageUrls: [],
+          timestamp: Date.now() - 3600000 * 12
+        },
+        {
+          title: "Mlin za mlevenje plastike 37 kW sa ciklonom",
+          category: "Mašine i Oprema",
+          district: "Šumadijski okrug",
+          location: "Kragujevac",
+          price: "7.200 €",
+          quantity: "1 komad",
+          userPhone: "064 778 8990",
+          userName: "Servis i Oprema KG",
+          isPromoted: false,
+          description: "Dužina rotora 800 mm, 5 rotacionih i 2 fiksna noža. Motor 37 kW, kapacitet mlevenja 600-800 kg/h. Rešeto fi 10 mm. Komplet sa usisnim ciklonom, vazdušnim transportom i magnetnim separatorom.",
+          imageUrls: [],
+          timestamp: Date.now() - 3600000 * 18
+        },
+        {
+          title: "LDPE prirodni film aglomerat (čista folija bez mirisa)",
+          category: "Materijali i Granulati",
+          district: "Beogradski okrug",
+          location: "Beograd (Surčin)",
+          price: "0.78 € / kg",
+          quantity: "12 tona",
+          userPhone: "061 998 8776",
+          userName: "Plastik Centar BG",
+          isPromoted: false,
+          description: "Čist industrijski opran aglomerat od prozirne streč i termoskupljajuće folije. Bez mirisa, odličan za direktnu ekstruziju građevinske folije ili regranulaciju.",
+          imageUrls: [],
+          timestamp: Date.now() - 3600000 * 24
+        }
+      ];
+
+      const demoPosts = [
+        {
+          title: "POTRAŽNJA: Hitno potreban crni PP regranulat MFI 8-12 za brizganje sanduka",
+          category: "POTRAŽNJA SIROVINA",
+          userName: "Plastik Ambalaža d.o.o.",
+          content: "Potrebno 10 tona mesečno crnog polipropilena. Uslov: stabilna tečljivost i čistoća od krupnih nečistoća. Ponude sa cenom i uzorkom slati na 064 555 4433.",
+          timestamp: Date.now() - 3600000 * 4
+        },
+        {
+          title: "Ušteda struje na hidrauličnim brizgaljkama - ugradnja servo pumpi",
+          category: "TEHNOLOGIJA I ALATI",
+          userName: "Ing. Miloš Petrović",
+          content: "Ukoliko neko razmišlja o modernizaciji starijih mašina, ugradnjom servo motora i pumpi promenljivog protoka ostvaruje se ušteda od 35-50% električne energije. Rado delim iskustva sa kolegama plastičarima.",
+          timestamp: Date.now() - 3600000 * 10
+        }
+      ];
+
+      for (const ad of demoAds) {
+        await addDoc(collection(db, "oglasi"), ad);
+      }
+      for (const post of demoPosts) {
+        await addDoc(collection(db, "forum_posts"), post);
+      }
+      alert("Uspešno učitani početni reprezentativni oglasi!");
+    };
+
+    // Navigacija
+    window.showSection = (sec) => {
+      document.getElementById("adsSection").style.display = sec === 'ads' ? 'grid' : 'none';
+      document.getElementById("forumSection").style.display = sec === 'forum' ? 'grid' : 'none';
+
+      document.getElementById("navAds")?.classList.toggle("active", sec === 'ads');
+      document.getElementById("navForum")?.classList.toggle("active", sec === 'forum');
+    };
+
+    window.handleProfileClick = () => {
+      if (currentUser) {
+        document.getElementById("profileModal").style.display = "flex";
+      } else {
+        document.getElementById("authModal").style.display = "flex";
+      }
+    };
+
+    window.handleCreateAdClick = () => {
+      document.getElementById("createAdModal").style.display = "flex";
+    };
+
+    window.closeModal = (id) => document.getElementById(id).style.display = "none";
+
+    // Auth Helpers
+    window.loginWithGoogleWeb = () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider).then(() => closeModal("authModal")).catch(e => alert(e.message));
+    };
+
+    let isRegisterMode = false;
+    window.toggleAuthMode = () => {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("authModalTitle").innerText = isRegisterMode ? "Registracija" : "Prijava";
+      document.getElementById("btnSubmitAuth").innerText = isRegisterMode ? "Registruj se" : "Prijavi se";
+      document.getElementById("toggleAuthText").innerText = isRegisterMode ? "Već imate nalog? Prijavite se" : "Nemate nalog? Registrujte se besplatno";
+    };
+
+    window.handleEmailAuth = () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      if (!email || !pass) { alert("Unesite e-mail i lozinku."); return; }
+
+      if (isRegisterMode) {
+        createUserWithEmailAndPassword(auth, email, pass).then(() => closeModal("authModal")).catch(e => alert(e.message));
+      } else {
+        signInWithEmailAndPassword(auth, email, pass).then(() => closeModal("authModal")).catch(e => alert(e.message));
+      }
+    };
+
+    window.updateWebName = () => {
+      const name = document.getElementById("profileDisplayName").value.trim();
+      if (!name || !currentUser) return;
+      updateProfile(currentUser, { displayName: name }).then(() => alert("Ime uspešno sačuvano!")).catch(e => alert(e.message));
+    };
+
+    window.webSignOut = () => {
+      signOut(auth).then(() => {
+        closeModal("profileModal");
+        alert("Uspešno ste se odjavili.");
+      });
+    };
+  </script>
+</body>
+</html>
